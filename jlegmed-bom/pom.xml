@@ -46,7 +46,7 @@
             <dependency>
                 <groupId>io.jexxa.adapters</groupId>
                 <artifactId>jexxa-adapters-bom</artifactId>
-                <version>${jexxa.adpaters.bom.version}</version>
+                <version>${jexxa.adapters.bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

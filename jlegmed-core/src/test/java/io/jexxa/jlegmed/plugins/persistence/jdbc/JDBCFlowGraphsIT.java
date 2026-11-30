@@ -1,5 +1,6 @@
 package io.jexxa.jlegmed.plugins.persistence.jdbc;
 
+import io.jexxa.adapters.jdbc.facade.JDBCSessionPool;
 import io.jexxa.jlegmed.core.JLegMed;
 import io.jexxa.jlegmed.plugins.generic.GenericProducer;
 import org.junit.jupiter.api.AfterEach;

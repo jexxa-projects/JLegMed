@@ -1,9 +1,9 @@
 package io.jexxa.jlegmed.core.flowgraph.builder;
 
-import io.jexxa.adapterapi.invocation.function.SerializableBiConsumer;
-import io.jexxa.adapterapi.invocation.function.SerializableBiFunction;
-import io.jexxa.adapterapi.invocation.function.SerializableConsumer;
-import io.jexxa.adapterapi.invocation.function.SerializableFunction;
+import io.jexxa.adapters.api.invocation.function.SerializableBiConsumer;
+import io.jexxa.adapters.api.invocation.function.SerializableBiFunction;
+import io.jexxa.adapters.api.invocation.function.SerializableConsumer;
+import io.jexxa.adapters.api.invocation.function.SerializableFunction;
 import io.jexxa.jlegmed.core.filter.FilterContext;
 import io.jexxa.jlegmed.core.filter.processor.ManagedStreamProcessor;
 import io.jexxa.jlegmed.core.filter.processor.PipedProcessor;
@@ -85,17 +85,6 @@ public class ProcessorBuilder<T> {
     }
 
 
-    /**
-     *@deprecated for removal
-     */
-    @Deprecated(forRemoval = true)
-    public <R> Binding<T, R> processWith(PipedProcessor<T, R> successorFunction) {
-        var successor = processor(successorFunction);
-        predecessorPipe.connectTo(successor.inputPipe());
-
-        flowGraph.addProcessor(successor);
-        return new Binding<>(successor, successor.errorPipe(), successor.outputPipe(), flowGraph);
-    }
 
     /**
      * Links the current processing step to a subsequent function using 1:n semantics.

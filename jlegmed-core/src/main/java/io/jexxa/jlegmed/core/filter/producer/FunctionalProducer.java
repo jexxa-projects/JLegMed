@@ -1,17 +1,18 @@
 package io.jexxa.jlegmed.core.filter.producer;
 
-import io.jexxa.adapterapi.invocation.function.SerializableBiFunction;
-import io.jexxa.adapterapi.invocation.function.SerializableConsumer;
-import io.jexxa.adapterapi.invocation.function.SerializableFunction;
-import io.jexxa.adapterapi.invocation.function.SerializableSupplier;
+
+import io.jexxa.adapters.api.invocation.function.SerializableBiFunction;
+import io.jexxa.adapters.api.invocation.function.SerializableConsumer;
+import io.jexxa.adapters.api.invocation.function.SerializableFunction;
+import io.jexxa.adapters.api.invocation.function.SerializableSupplier;
 import io.jexxa.jlegmed.core.filter.FilterContext;
 import io.jexxa.jlegmed.core.filter.ProcessingError;
 import io.jexxa.jlegmed.core.filter.ProcessingException;
 
 import java.util.Objects;
 
-import static io.jexxa.adapterapi.invocation.InvocationManager.getInvocationHandler;
-import static io.jexxa.adapterapi.invocation.context.LambdaUtils.classNameFromLambda;
+import static io.jexxa.adapters.api.invocation.InvocationManager.getInvocationHandler;
+import static io.jexxa.adapters.api.invocation.context.LambdaUtils.classNameFromLambda;
 
 public abstract class FunctionalProducer<T> extends PassiveProducer<T> {
 
@@ -106,22 +107,7 @@ public abstract class FunctionalProducer<T> extends PassiveProducer<T> {
         };
     }
 
-    /**
-     *@deprecated for removal
-     */
-    @Deprecated(forRemoval = true)
-    public static <T> FunctionalProducer<T> producer(PipedProducer<T> pipedProducer) {
-        return new FunctionalProducer<>(
-                filterNameFromLambda(pipedProducer),
-                classNameFromLambda(pipedProducer))
-        {
-            @Override
-            protected T doProduce() {
-                pipedProducer.produceData(filterContext(), outputPipe());
-                return null;
-            }
-        };
-    }
+
 
     public static <T> FunctionalProducer<T> streamProducer(PipedProducer<T> pipedProducer) {
         return new FunctionalProducer<>(

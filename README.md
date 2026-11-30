@@ -96,7 +96,7 @@ Maven:
     <dependency>
         <groupId>io.jexxa.jlegmed</groupId>
         <artifactId>jlegmed-core</artifactId>
-        <version>5.5.6</version>
+        <version>6.0.0-RC1</version>
     </dependency>
     
     <dependency>
@@ -110,9 +110,81 @@ Maven:
 Gradle:
 
 ```groovy
-implementation "io.jexxa:jlegmed-core:5.5.6"
+implementation "io.jexxa:jlegmed-core:6.0.0-RC1"
 implementation "org.slf4j:slf4j-simple:2.0.20"
 ``` 
+
+
+
+#### Plugins: Select individual modules using the BOM
+
+   
+**Available plugins/adapters:** JLegMed utilizes components provided by 'jexxa-adapters' that can be seamlessly used. This provides optional adapters for REST, JDBC, JMS, S3, and other integrations. See [JexxaAdapters](https://github.com/jexxa-projects/JexxaAdapters) for the complete list of available modules and their documentation.
+
+<details>
+<summary><b>Maven</b></summary>
+
+```xml
+<dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.jexxa.jlegmed</groupId>
+        <artifactId>jlegmed-bom</artifactId>
+        <version>6.0.0-RC3</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+      <groupId>io.jexxa.jlegmed</groupId>
+      <artifactId>jlegmed-core</artifactId>
+    </dependency>
+    
+    <!--Add technology plugins --> 
+    <dependency>
+        <groupId>io.jexxa.adapters</groupId>
+        <artifactId>adapter-rest</artifactId>
+    </dependency>
+    
+    <!-- ... -->
+    
+    <dependency>
+        <groupId>io.jexxa.adapters</groupId>
+        <artifactId>adapter-jdbc</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-simple</artifactId>
+        <version>2.0.20</version>
+        <scope>runtime</scope>
+    </dependency>
+</dependencies>
+```
+
+</details>
+
+<details>
+<summary><b>Gradle (Groovy DSL)</b></summary>
+
+```groovy
+dependencies {
+    implementation platform('io.jexxa.adapters:jexxa-adapters-bom:10.0.0-RC3')
+
+    implementation 'io.jexxa:jexxa-core'
+    implementation 'io.jexxa.adapters:adapter-rest'
+    implementation 'io.jexxa.adapters:adapter-jdbc'
+    implementation 'io.jexxa.addend:Addend'
+
+    runtimeOnly 'org.slf4j:slf4j-simple:2.0.20'
+}
+```
+
+</details>
+
 ## 📚 Use Cases with Examples
 
 ### Basic Patterns
@@ -130,7 +202,7 @@ implementation "org.slf4j:slf4j-simple:2.0.20"
 ### Support for sending/receiving over:
 * [JMS (e.g., ActiveMQ)](jlegmed-core/src/test/java/io/jexxa/jlegmed/plugins/messaging/jms/MessagingTestIT.java)
 * [TCP Sockets](jlegmed-core/src/test/java/io/jexxa/jlegmed/plugins/messaging/tcp/TCPMessagingIT.java)
-* Kafka ([sender](https://github.com/jexxa-projects/ESPAdapters/blob/main/esp-adapters-core/src/test/java/io/jexxa/esp/drivenadapter/kafka/KafkaSenderIT.java), [receiver](https://github.com/jexxa-projects/ESPAdapters/blob/main/esp-adapters-core/src/test/java/io/jexxa/esp/drivingadapter/KafkaAdapterIT.java))
+* Kafka ([sender](https://github.com/jexxa-projects/ESPAdapters/blob/main/esp-adapters-core/src/test/java/io/jexxa/esp/drivenadapter/kafka/KafkaSenderIT.java), [receiver](https://github.com/jexxa-projects/JexxaAdapters/blob/separate-adapters/adapter-esp/src/test/java/io/jexxa/adapters/esp/drivingadapter/KafkaAdapterIT.java))
 * [JDBC (e.g., PostgreSQL)](jlegmed-core/src/test/java/io/jexxa/jlegmed/plugins/persistence/jdbc/JDBCFlowGraphsIT.java)
 
 ## 🌐 Ecosystem

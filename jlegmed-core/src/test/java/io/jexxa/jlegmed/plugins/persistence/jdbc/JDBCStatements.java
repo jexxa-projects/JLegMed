@@ -1,9 +1,7 @@
 package io.jexxa.jlegmed.plugins.persistence.jdbc;
 
 
-import io.jexxa.common.facade.jdbc.JDBCQuery;
-import io.jexxa.common.facade.jdbc.builder.JDBCTableBuilder;
-import io.jexxa.common.facade.jdbc.builder.SQLDataType;
+import io.jexxa.adapters.jdbc.facade.*;
 import io.jexxa.jlegmed.core.filter.FilterContext;
 import io.jexxa.jlegmed.core.pipes.OutputPipe;
 
@@ -11,7 +9,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-import static io.jexxa.jlegmed.plugins.persistence.jdbc.JDBCSessionPool.jdbcSession;
 import static io.jexxa.jlegmed.plugins.persistence.jdbc.JDBCStatements.DBSchema.DB_INDEX;
 import static io.jexxa.jlegmed.plugins.persistence.jdbc.JDBCStatements.DBSchema.DB_STRING_DATA;
 import static org.apache.commons.lang3.ArrayUtils.toArray;
@@ -28,7 +25,7 @@ public class JDBCStatements {
     private int lastForwardedIndexPreparedStatement = 0;
 
     public synchronized DataToBeStored insert(DataToBeStored data, FilterContext filterContext) {
-        var jdbcSession = JDBCSessionPool.jdbcSession(filterContext);
+        var jdbcSession = JDBCSessionPool.jdbcSession(filterContext.properties(), filterContext);
 
         jdbcSession.command(DBSchema.class).
                 insertInto(DBSchema.DATABASE_READER_IT).values(toArray((Object)data.index(), data.message()))
@@ -39,7 +36,7 @@ public class JDBCStatements {
     }
 
     public synchronized void readWithQueryBuilder(FilterContext filterContext, OutputPipe<DataToBeStored> outputPipe) {
-        var jdbcSession = jdbcSession(filterContext);
+        var jdbcSession = JDBCSessionPool.jdbcSession(filterContext.properties(), filterContext);
 
         var latestIndex = getLatestIndex(jdbcSession);
         queryLatestDataQueryBuilder(jdbcSession, latestIndex)
@@ -48,7 +45,7 @@ public class JDBCStatements {
     }
 
     public synchronized void readWithPreparedStatement(FilterContext filterContext, OutputPipe<DataToBeStored> outputPipe) {
-        var jdbcSession = jdbcSession(filterContext);
+        var jdbcSession = JDBCSessionPool.jdbcSession(filterContext.properties(), filterContext);
 
         var latestIndex = getLatestIndex(jdbcSession);
         queryLatestDataPreparedStatement(jdbcSession, latestIndex)
@@ -57,7 +54,7 @@ public class JDBCStatements {
     }
 
     public synchronized void bootstrapDatabase(FilterContext filterContext) {
-        var jdbcSession = jdbcSession(filterContext);
+        var jdbcSession = JDBCSessionPool.jdbcSession(filterContext.properties(), filterContext);
 
         jdbcSession.autocreateDatabase(filterContext.properties());
         dropTable(jdbcSession);

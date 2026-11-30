@@ -96,7 +96,7 @@ Maven:
     <dependency>
         <groupId>io.jexxa.jlegmed</groupId>
         <artifactId>jlegmed-core</artifactId>
-        <version>6.0.0-RC1</version>
+        <version>6.0.0</version>
     </dependency>
     
     <dependency>
@@ -110,7 +110,7 @@ Maven:
 Gradle:
 
 ```groovy
-implementation "io.jexxa:jlegmed-core:6.0.0-RC1"
+implementation "io.jexxa:jlegmed-core:6.0.0"
 implementation "org.slf4j:slf4j-simple:2.0.20"
 ``` 
 
@@ -172,7 +172,7 @@ implementation "org.slf4j:slf4j-simple:2.0.20"
 
 ```groovy
 dependencies {
-    implementation platform('io.jexxa.adapters:jexxa-adapters-bom:10.0.0-RC3')
+    implementation platform('io.jexxa.adapters:jexxa-adapters-bom:5.0.0')
 
     implementation 'io.jexxa:jexxa-core'
     implementation 'io.jexxa.adapters:adapter-rest'

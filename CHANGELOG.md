@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 **Changed**
 - Integrated the modular JexxaAdapters 5.0.0 dependency structure.
-- Simplified application setup through scenario-specific starters.
+- Refactored JDBC session initialization: Decoupled the generic JDBC interface from the framework-specific FilterContext. Instead 
+  of `jdbcSession(filterContext)` you have to call `jdbcSession(filterContext.properties(), filterContext)` 
 - Enabled independent versioning of Jexxa and JexxaAdapters while maintaining compatible dependency combinations through the BOM.
 - Added BOM for easier dependency management (see [README](README.md#add-dependencies)
 - Added official support for Java26, and Java 27

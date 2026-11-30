@@ -51,7 +51,7 @@
 
 
     <!-- version of test dependencies -->
-    <netty.bom.version>4.2.19.Final</netty.bom.version>
+    <netty.bom.version>4.2.21.Final</netty.bom.version>
     <junit.bom.version>6.1.3</junit.bom.version>
     <awaitility.version>4.4.0</awaitility.version>
     <jackson.databind.version>2.23.0</jackson.databind.version>

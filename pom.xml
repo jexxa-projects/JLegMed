@@ -62,7 +62,7 @@
     <javalin.version>7.3.0</javalin.version>
     <archunit.version>1.5.1</archunit.version>
     <micrometer.version>1.18.0</micrometer.version>
-    <jetty.version>12.1.15</jetty.version>
+    <jetty.version>12.1.16</jetty.version>
 
 
     <!-- server-name used in mavens settings.xml to find to your repository credentials -->
